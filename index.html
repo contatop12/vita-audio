@@ -45,24 +45,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!--
-      A imagem do hero entra por background-image inline, que o browser só
-      descobre depois de baixar e aplicar o CSS. O preload antecipa esse
-      download, que é o elemento de LCP em todas as landing pages.
+      A imagem do hero é o elemento de LCP das landing pages, mas o browser só a
+      descobre depois de baixar o CSS (background-image) ou de o React montar a
+      página (<img>). O preload antecipa esse download.
+
+      O index.html é o mesmo para todas as rotas e o hero de /aparelho-auditivo
+      usa outra foto, então o preload é escolhido pelo caminho. Os valores de
+      srcset/sizes têm de ser os mesmos do <img> em Section02Hero.tsx.
+
+      Nessa rota o atributo data-hero-actions-visible já sai ligado, para o
+      botão flutuante do WhatsApp não piscar no mobile antes de o React montar
+      (quem mantém o atributo depois é o Section02Hero).
     -->
-    <link
-      rel="preload"
-      as="image"
-      href="%BASE_URL%images/hero-section-audi-mobile-v1.webp"
-      media="(max-width: 767px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="%BASE_URL%images/hero-section-audi-v1.webp"
-      media="(min-width: 768px)"
-      fetchpriority="high"
-    />
+    <script>
+      ;(function () {
+        var link = document.createElement("link")
+        link.rel = "preload"
+        link.as = "image"
+        link.fetchPriority = "high"
+        if (location.pathname.replace(/\/+$/, "") === "/aparelho-auditivo") {
+          document.documentElement.setAttribute("data-hero-actions-visible", "")
+          link.imageSrcset =
+            "%BASE_URL%images/hero-fono-aparelho-560.webp 560w, %BASE_URL%images/hero-fono-aparelho-854.webp 854w"
+          link.imageSizes = "(min-width: 768px) min(50vw, 760px), 43vw"
+        } else {
+          link.href = window.matchMedia("(max-width: 767px)").matches
+            ? "%BASE_URL%images/hero-section-audi-mobile-v1.webp"
+            : "%BASE_URL%images/hero-section-audi-v1.webp"
+        }
+        document.head.appendChild(link)
+      })()
+    </script>
 
     <!--
       Só os pesos realmente usados: Poppins 400/500/600/700 e Playfair 600

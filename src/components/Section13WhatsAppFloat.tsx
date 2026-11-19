@@ -114,7 +114,7 @@ export function Section13WhatsAppFloat({ ctaMode = "form" }: Props) {
         href={WHATSAPP_LANDING_URL}
         target="_blank"
         rel="noreferrer"
-        className="animate-vita-wa-pulse fixed bottom-7 right-7 z-999 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"
+        className="vita-wa-float animate-vita-wa-pulse fixed bottom-7 right-7 z-999 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-[transform,opacity] hover:scale-110"
         title="Fale pelo WhatsApp"
         aria-label="Abrir conversa no WhatsApp"
       >
@@ -128,7 +128,7 @@ export function Section13WhatsAppFloat({ ctaMode = "form" }: Props) {
       <button
         type="button"
         onClick={openWhatsAppLeadPopup}
-        className="animate-vita-wa-pulse fixed bottom-7 right-7 z-999 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"
+        className="vita-wa-float animate-vita-wa-pulse fixed bottom-7 right-7 z-999 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-[transform,opacity] hover:scale-110"
         title="Fale pelo WhatsApp"
         aria-label="Abrir formulário de contato no WhatsApp"
       >

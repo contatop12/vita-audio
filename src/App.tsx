@@ -35,11 +35,14 @@ type RouteEntry = {
   load: PageLoader
   /** A audiometria é a única rota sem a barra de topo. */
   topBar?: boolean
+  /** Faixa compacta com texto próprio para mobile (ver `Section01TopBar`). */
+  topBarVariant?: "offer"
 }
 
 const ROUTE_PAGES: Record<string, RouteEntry> = {
   [ROUTES.aparelhoAuditivo]: {
     load: named(() => import("./pages/AparelhoAuditivoPageWA"), "AparelhoAuditivoPageWA"),
+    topBarVariant: "offer",
   },
   [ROUTES.audiometria]: {
     load: named(() => import("./pages/AudiometriaPageWA"), "AudiometriaPageWA"),
@@ -141,7 +144,9 @@ export default function App() {
 
   return (
     <>
-      {route.topBar === false ? null : <Section01TopBar ctaMode="whatsapp" />}
+      {route.topBar === false ? null : (
+        <Section01TopBar ctaMode="whatsapp" variant={route.topBarVariant} />
+      )}
       <Suspense fallback={<RouteFallback />}>
         <RoutePage />
       </Suspense>

@@ -191,5 +191,29 @@ src/
 | Finalidade | Link |
 |-----------|------|
 | CTA de todas as páginas | `https://wa.me/5519991460270` (texto "Olá, vim pelo google…"; o GTM acrescenta `[Protocolo: VITA-…]`) |
+| Botão da primeira dobra de `/aparelho-auditivo` | Mesmo número, com o texto "Olá! Gostaria de saber como funciona a avaliação auditiva e quais horários vocês têm em Indaiatuba." (`WHATSAPP_AVALIACAO_URL`) |
 
 Fonte: `src/constants/site.ts`.
+
+---
+
+## Primeira dobra de `/aparelho-auditivo`
+
+Só esta rota usa o hero em duas colunas (`Section02Hero`) e a faixa compacta
+(`Section01TopBar` com `variant="offer"`, ligada por `topBarVariant` em `App.tsx`).
+As demais seguem com `shared/HeroPage` e a faixa clássica.
+
+| O que | Onde mexer |
+|-------|-----------|
+| Textos e prazo da faixa promocional | `src/constants/promo.ts` — `validUntil: null` mantém o prazo rolante ("até amanhã"); com uma data `AAAA-MM-DD` a faixa some sozinha depois desse dia (fuso de São Paulo) |
+| Linha de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_STATIC_LABEL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` |
+| Foto e logo | `public/images/hero-fono-aparelho-{560,854}.webp` e `vita-audio-logo-azul.svg`. Trocou o nome ou o `sizes` da foto? Atualize também o preload no `index.html` |
+
+A linha de avaliações mostra o texto fixo enquanto `GOOGLE_REVIEWS_ENDPOINT` for
+`null`. Com um endpoint que devolva `{ "rating": 4.9, "userRatingCount": 246 }`,
+ela passa a mostrar estrelas, nota e contagem; se a consulta falhar, cai para
+"Ver avaliações no Google".
+
+No mobile, o botão flutuante do WhatsApp fica oculto enquanto o botão e as
+avaliações do hero estão na tela (regra em `src/index.css`), para não cobri-los
+em telas baixas.

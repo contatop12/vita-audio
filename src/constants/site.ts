@@ -5,6 +5,15 @@ export const WHATSAPP_CHAT_URL = "https://wa.me/5519991460270"
 export const WHATSAPP_GOOGLE_MESSAGE =
   "Olá, vim pelo google e gostaria de mais informações"
 export const WHATSAPP_LANDING_URL = `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(WHATSAPP_GOOGLE_MESSAGE)}`
+
+/**
+ * Mensagem do botão da primeira dobra de `/aparelho-auditivo`. O número e o
+ * destino são os mesmos dos demais CTAs; o GTM só acrescenta o protocolo ao fim
+ * do texto, seja ele qual for, então a atribuição não depende da mensagem.
+ */
+export const WHATSAPP_AVALIACAO_MESSAGE =
+  "Olá! Gostaria de saber como funciona a avaliação auditiva e quais horários vocês têm em Indaiatuba."
+export const WHATSAPP_AVALIACAO_URL = `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(WHATSAPP_AVALIACAO_MESSAGE)}`
 export const LEAD_WEBHOOK_URL =
   "https://n8n.sitespdoze.com.br/webhook/vita-audio-lp"
 export const WHATSAPP_FOOTER_URL = WHATSAPP_CHAT_URL
@@ -55,6 +64,21 @@ export const P12_DIGITAL_SITE_URL = "https://sites.p12digital.com.br/"
 /** Página de busca / ficha Google — use para “Ver todas as avaliações”. */
 export const GOOGLE_BUSINESS_REVIEWS_URL =
   "https://www.google.com/maps?cid=2260851949204657781"
+
+/**
+ * Linha de avaliações da primeira dobra de `/aparelho-auditivo`.
+ *
+ * `GOOGLE_PROFILE_URL`: perfil oficial da unidade (R. Tuiuti, 460), usado em
+ * todos os estados da linha.
+ *
+ * `GOOGLE_REVIEWS_ENDPOINT`: endpoint próprio (backend ou função serverless)
+ * que consulta o Places API (New) e devolve `{ rating, userRatingCount }`.
+ * Enquanto `null`, a linha mostra `GOOGLE_REVIEWS_STATIC_LABEL`, sem nota fixa —
+ * atualize a contagem à mão quando o número de avaliações mudar.
+ */
+export const GOOGLE_PROFILE_URL = "https://share.google/jQAIkrwuAwIB4qIJB"
+export const GOOGLE_REVIEWS_ENDPOINT: string | null = null
+export const GOOGLE_REVIEWS_STATIC_LABEL = "Mais de 245 avaliações no Google"
 
 /** Resumo exibido no bloco — ajuste conforme o Google Meu Negócio. */
 export const GOOGLE_REVIEWS_RATING = "5.0"

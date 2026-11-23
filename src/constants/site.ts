@@ -66,22 +66,34 @@ export const GOOGLE_BUSINESS_REVIEWS_URL =
   "https://www.google.com/maps?cid=2260851949204657781"
 
 /**
- * Linha de avaliações da primeira dobra de `/aparelho-auditivo`.
+ * Avaliações do Google — fonte única da nota e da contagem exibidas no site
+ * (linha da primeira dobra de `/aparelho-auditivo` e bloco "Avaliações no
+ * Google" das demais páginas).
  *
- * `GOOGLE_PROFILE_URL`: perfil oficial da unidade (R. Tuiuti, 460), usado em
- * todos os estados da linha.
+ * `GOOGLE_PROFILE_URL`: perfil oficial da unidade (R. Tuiuti, 460).
  *
  * `GOOGLE_REVIEWS_ENDPOINT`: endpoint próprio (backend ou função serverless)
  * que consulta o Places API (New) e devolve `{ rating, userRatingCount }`.
- * Enquanto `null`, a linha mostra a nota e o texto fixos abaixo
- * (`GOOGLE_REVIEWS_STATIC_RATING` e `GOOGLE_REVIEWS_STATIC_LABEL`) — atualize os
- * dois à mão quando a nota ou o número de avaliações mudar no perfil.
+ * Enquanto `null`, vale o dado manual de `GOOGLE_REVIEWS_MANUAL`.
+ *
+ * `GOOGLE_REVIEWS_MANUAL`: nota e contagem conferidas à mão no perfil. Atualize
+ * quando mudarem. Se deixar de haver dado confirmado, troque por `null`: o site
+ * passa a mostrar só o link "Ver avaliações no Google", sem nota.
  */
-export const GOOGLE_PROFILE_URL = "https://share.google/jQAIkrwuAwIB4qIJB"
+export const GOOGLE_PROFILE_URL = "https://share.google/AZCFeTsrJxJkwhTzz"
 export const GOOGLE_REVIEWS_ENDPOINT: string | null = null
-export const GOOGLE_REVIEWS_STATIC_RATING = 5
-export const GOOGLE_REVIEWS_STATIC_LABEL = "+245 avaliações no Google"
+export const GOOGLE_REVIEWS_MANUAL: { rating: number; countLabel: string } | null = {
+  rating: 5,
+  countLabel: "Mais de 245 avaliações",
+}
 
-/** Resumo exibido no bloco — ajuste conforme o Google Meu Negócio. */
-export const GOOGLE_REVIEWS_RATING = "5.0"
-export const GOOGLE_REVIEWS_COUNT_LABEL = "72 avaliações"
+/** Nota no formato brasileiro, com uma casa decimal ("5,0"). */
+export function formatGoogleRating(rating: number): string {
+  return rating.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+}
+
+/** Endereço em uma linha e rota no Google Maps até a clínica. */
+export const ADDRESS_SHORT = "Rua Tuiuti, 460, Cidade Nova I, Indaiatuba/SP"
+export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  ADDRESS_LINE,
+)}`

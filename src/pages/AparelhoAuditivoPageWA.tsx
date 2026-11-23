@@ -1,75 +1,69 @@
 import { PAGE_SEO } from "../constants/seo"
-import {
-  Section02Hero,
-  Section03Diferenciais,
-  Section04Especialista,
-  Section05CtaAvaliacao,
-  Section06Sintomas,
-  Section06bQualidadeVida,
-  Section07NaoPercas,
-  Section08Produtos,
-  Section09Conheca,
-  Section10bGoogleReviews,
-  Section10cCarrosselHistorias,
-  Section11Faq,
-} from "../components"
-import { BlocoFamiliares } from "../components/shared/BlocoFamiliares"
-import { ComoFunciona } from "../components/shared/ComoFunciona"
-import { OutrosServicos } from "../components/shared/OutrosServicos"
+import { Section02Hero } from "../components"
+import { AparelhosMarcas } from "../components/aparelho/AparelhosMarcas"
+import { ClinicaLocalizacao } from "../components/aparelho/ClinicaLocalizacao"
+import { ComoFuncionaVisita } from "../components/aparelho/ComoFuncionaVisita"
+import { ConhecaTayla } from "../components/aparelho/ConhecaTayla"
+import { FamiliaresAparelho } from "../components/aparelho/FamiliaresAparelho"
+import { HideFloatZone } from "../components/aparelho/HideFloatZone"
+import { PacientesReais } from "../components/aparelho/PacientesReais"
+import { FaqAccordion } from "../components/shared/FaqAccordion"
 import { usePageMeta } from "../hooks/usePageMeta"
 
-const COMO_FUNCIONA_STEPS = [
+/**
+ * Respostas curtas, sem preço, exame específico ou condição comercial: esses
+ * pontos dependem de confirmação da clínica. Quando a oferta estiver validada,
+ * a resposta de valor pode ganhar o link para `/aparelho-auditivo-preco`.
+ */
+const FAQ_ITEMS = [
   {
-    title: "Agendamento",
-    description:
-      "Fale com nossa equipe pelo WhatsApp. Confirmado o horário, você já está pronto para a avaliação.",
+    question: "O que acontece na primeira visita?",
+    answer:
+      "A equipe avalia sua audição e explica o resultado em linguagem simples. Quando há indicação de aparelho, apresenta as opções e tira suas dúvidas. Para saber o que está incluído na consulta, fale com a equipe pelo WhatsApp.",
   },
   {
-    title: "Avaliação auditiva completa",
-    description:
-      "Nosso fonoaudiólogo realiza a audiometria tonal, vocal e imitanciometria para mapear com precisão o grau e o tipo da sua perda auditiva.",
+    question: "Como funciona o teste do aparelho auditivo?",
+    answer:
+      "Quando há indicação, a equipe explica como o teste funciona e orienta você durante o uso. As condições podem variar conforme o modelo; consulte a equipe.",
   },
   {
-    title: "Resultado explicado na hora",
-    description:
-      "O fonoaudiólogo apresenta o audiograma e explica de forma clara o que ele significa para a sua audição, sem termos técnicos desnecessários.",
+    question: "Quanto custa um aparelho auditivo?",
+    answer:
+      "O valor depende do modelo e dos recursos indicados. Fale com a equipe para consultar opções e condições.",
   },
   {
-    title: "Indicação do aparelho ideal",
-    description:
-      "Com base no diagnóstico, apresentamos as opções de aparelho mais adequadas para o seu perfil auditivo e rotina de vida.",
+    question: "Preciso de encaminhamento médico para agendar?",
+    answer:
+      "Não. Você pode agendar diretamente com a Vita Audio pelo WhatsApp, sem pedido médico.",
   },
   {
-    title: "Adaptação e acompanhamento",
-    description:
-      "O aparelho é ajustado na própria clínica. Você sai orientado sobre o uso e conta com acompanhamento do fonoaudiólogo durante todo o período de adaptação.",
+    question: "Como funciona o acompanhamento depois da adaptação?",
+    answer:
+      "Se você passar a usar um aparelho, a equipe orienta o uso e acompanha os ajustes necessários ao longo da adaptação.",
   },
 ]
 
+/**
+ * Ordem da página: primeira dobra, pacientes, fonoaudióloga, etapas da visita,
+ * aparelhos e marcas, familiares, dúvidas e, por fim, clínica com localização e
+ * o último botão de agendamento. Os links de audiometria, perda auditiva,
+ * zumbido e manutenção ficam no rodapé.
+ */
 export function AparelhoAuditivoPageWA() {
   usePageMeta(PAGE_SEO.aparelhoAuditivo)
 
   return (
     <>
       <Section02Hero ctaMode="whatsapp" />
-      <Section10cCarrosselHistorias />
-      <Section03Diferenciais ctaMode="whatsapp" />
-      <Section04Especialista />
-      <Section06Sintomas ctaMode="whatsapp" />
-      <ComoFunciona
-        title="Do diagnóstico ao aparelho, tudo na Vita Audio"
-        subtitle="Você não precisa ir a vários lugares. Aqui, cuidamos de tudo."
-        steps={COMO_FUNCIONA_STEPS}
-      />
-      <Section06bQualidadeVida />
-      <Section07NaoPercas ctaMode="whatsapp" />
-      <Section08Produtos />
-      <BlocoFamiliares ctaMode="whatsapp" />
-      <Section10bGoogleReviews />
-      <Section09Conheca />
-      <Section11Faq />
-      <OutrosServicos currentRoute="aparelhoAuditivo" />
-      <Section05CtaAvaliacao ctaMode="whatsapp" />
+      <PacientesReais />
+      <ConhecaTayla />
+      <ComoFuncionaVisita />
+      <AparelhosMarcas />
+      <FamiliaresAparelho />
+      <HideFloatZone>
+        <FaqAccordion title="Dúvidas antes de agendar" items={FAQ_ITEMS} />
+      </HideFloatZone>
+      <ClinicaLocalizacao />
     </>
   )
 }

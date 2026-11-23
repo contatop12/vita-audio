@@ -1,8 +1,8 @@
 import { ExternalLink, Star } from "lucide-react"
 import {
   GOOGLE_BUSINESS_REVIEWS_URL,
-  GOOGLE_REVIEWS_COUNT_LABEL,
-  GOOGLE_REVIEWS_RATING,
+  GOOGLE_REVIEWS_MANUAL,
+  formatGoogleRating,
 } from "../constants/site"
 import { container } from "../vita-tw"
 import { publicUrl } from "../utils/publicUrl"
@@ -81,13 +81,17 @@ export function Section10bGoogleReviews() {
             <span>Avaliações no </span>
             <span className="text-vita-blue">Google</span>
           </h2>
-          <div className="mt-4 flex flex-col items-center gap-1">
-            <div className="flex items-center gap-2">
-              <Stars />
-              <span className="text-lg font-bold text-vita-text">{GOOGLE_REVIEWS_RATING}</span>
+          {GOOGLE_REVIEWS_MANUAL ? (
+            <div className="mt-4 flex flex-col items-center gap-1">
+              <div className="flex items-center gap-2">
+                <Stars />
+                <span className="text-lg font-bold text-vita-text">
+                  {formatGoogleRating(GOOGLE_REVIEWS_MANUAL.rating)}
+                </span>
+              </div>
+              <p className="text-sm text-vita-text-mid">{GOOGLE_REVIEWS_MANUAL.countLabel}</p>
             </div>
-            <p className="text-sm text-vita-text-mid">{GOOGLE_REVIEWS_COUNT_LABEL}</p>
-          </div>
+          ) : null}
           <a
             href={GOOGLE_BUSINESS_REVIEWS_URL}
             target="_blank"

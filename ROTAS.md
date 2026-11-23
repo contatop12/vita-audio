@@ -197,25 +197,50 @@ Fonte: `src/constants/site.ts`.
 
 ---
 
-## Primeira dobra de `/aparelho-auditivo`
+## Landing `/aparelho-auditivo`
 
-Só esta rota usa o hero em duas colunas (`Section02Hero`) e a faixa compacta
-(`Section01TopBar` com `variant="offer"`, ligada por `topBarVariant` em `App.tsx`).
-As demais seguem com `shared/HeroPage` e a faixa clássica.
+Só esta rota usa o hero em duas colunas (`Section02Hero`), a faixa compacta
+(`Section01TopBar` com `variant="offer"`, ligada por `topBarVariant` em `App.tsx`)
+e os blocos de `src/components/aparelho/`. As demais seguem com `shared/HeroPage`,
+a faixa clássica e os blocos compartilhados.
+
+Ordem da página (`src/pages/AparelhoAuditivoPageWA.tsx`):
+
+| # | Bloco | Componente |
+|---|-------|-----------|
+| 1 | Primeira dobra | `Section02Hero` |
+| 2 | Quem já passou pela Vita Audio | `aparelho/PacientesReais` |
+| 3 | Conheça a fonoaudióloga Tayla Wana | `aparelho/ConhecaTayla` |
+| 4 | Da avaliação à adaptação, na mesma clínica | `aparelho/ComoFuncionaVisita` |
+| 5 | Aparelhos e marcas | `aparelho/AparelhosMarcas` |
+| 6 | Atendimento para familiares | `aparelho/FamiliaresAparelho` |
+| 7 | Dúvidas antes de agendar | `shared/FaqAccordion` (perguntas no arquivo da página) |
+| 8 | Clínica, localização e CTA final | `aparelho/ClinicaLocalizacao` |
+
+Os links de audiometria, perda auditiva, zumbido e manutenção ficam no rodapé.
 
 | O que | Onde mexer |
 |-------|-----------|
 | Textos e prazo da faixa promocional | `src/constants/promo.ts` — `validUntil: null` mantém o prazo rolante ("até amanhã"); com uma data `AAAA-MM-DD` a faixa some sozinha depois desse dia (fuso de São Paulo) |
-| Linha de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_STATIC_RATING`, `GOOGLE_REVIEWS_STATIC_LABEL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` |
-| Foto e logo | `public/images/hero-fono-aparelho-{560,854}.webp` e `vita-audio-logo-azul.svg`. Trocou o nome ou o `sizes` da foto? Atualize também o preload no `index.html` |
+| Nota e contagem de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_MANUAL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` — valem para a linha do hero e para o bloco "Avaliações no Google" das outras páginas |
+| Foto e logo do hero | `public/images/hero-fono-aparelho-{560,854}.webp` e `vita-audio-logo-azul.svg`. Trocou o nome ou o `sizes` da foto? Atualize também o preload no `index.html` |
+| Fotos de pacientes e relatos | `registros` em `aparelho/PacientesReais.tsx`; fotos em `public/images/paciente-vita-audio-{1,2}-{480,800}.webp` |
+| Retrato e texto da Tayla | `aparelho/ConhecaTayla.tsx`; retrato em `public/images/tayla-wana-fonoaudiologa-{480,854}.webp` |
+| Logos das marcas | `marcas` em `aparelho/AparelhosMarcas.tsx`; arquivos em `public/images/marcas/` |
+| Botões de WhatsApp dos blocos | `aparelho/WhatsAppCta.tsx` (mensagem padrão, `WHATSAPP_LANDING_URL`) |
 
-Enquanto `GOOGLE_REVIEWS_ENDPOINT` for `null`, a linha de avaliações mostra as
-estrelas e a nota de `GOOGLE_REVIEWS_STATIC_RATING` seguidas do texto de
-`GOOGLE_REVIEWS_STATIC_LABEL` — os dois são fixos, então atualize à mão quando a
-nota ou a contagem mudar no perfil do Google. Com um endpoint que devolva
-`{ "rating": 4.9, "userRatingCount": 246 }`, ela passa a mostrar a nota e a
-contagem reais; se a consulta falhar, cai para "Ver avaliações no Google".
+Enquanto `GOOGLE_REVIEWS_ENDPOINT` for `null`, vale o dado manual de
+`GOOGLE_REVIEWS_MANUAL` ("★★★★★ 5,0 no Google · Mais de 245 avaliações") — atualize
+à mão quando a nota ou a contagem mudar no perfil. Com um endpoint que devolva
+`{ "rating": 4.9, "userRatingCount": 246 }`, o hero passa a mostrar a nota e a
+contagem reais. Sem dado confirmado (`GOOGLE_REVIEWS_MANUAL = null`, ou consulta
+com falha), aparece só "Ver avaliações no Google".
 
-No mobile, o botão flutuante do WhatsApp fica oculto enquanto o botão e as
-avaliações do hero estão na tela (regra em `src/index.css`), para não cobri-los
-em telas baixas.
+A copy dos blocos evita preço, exame específico, teste gratuito e condição
+comercial: esses pontos dependem de confirmação da clínica. Quando a oferta for
+validada, a resposta de valor do FAQ pode ganhar o link para
+`/aparelho-auditivo-preco`.
+
+Até 1211px de largura, o botão flutuante do WhatsApp fica oculto enquanto algum
+botão de agendamento, a grade de marcas ou o FAQ está na tela (hook
+`useHideWhatsAppFloat`, regra em `src/index.css`), para não cobrir botões e links.

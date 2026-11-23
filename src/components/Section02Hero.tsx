@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import { WHATSAPP_AVALIACAO_URL } from "../constants/site"
+import { useHideWhatsAppFloat } from "../hooks/useHideWhatsAppFloat"
 import { publicUrl } from "../utils/publicUrl"
 import { openWhatsAppLeadPopup } from "../utils/whatsappLeadPopup"
 import { GoogleReviewsLink } from "./shared/GoogleReviewsLink"
@@ -12,13 +13,17 @@ const PHOTO_LARGE = publicUrl("images/hero-fono-aparelho-854.webp")
  * (duas tags <img> baixariam a foto duas vezes).
  *
  * Mobile: logo em cima; título e retrato lado a lado; botão e avaliações embaixo.
- * Desktop: quatro colunas — margem, texto, e a foto ocupando as duas últimas até
- * a borda da tela. As colunas do meio somam os 1100px do `container`, então o
+ * Desktop: quatro colunas — margem, texto, e a foto nas duas últimas, encostada
+ * na borda da tela. As colunas do meio somam os 1100px do `container`, então o
  * texto alinha com as seções de baixo sem depender de `100vw`.
+ *
+ * A altura do desktop (`--hero-h`) é contida para o bloco de pacientes começar
+ * logo abaixo. A largura da foto acompanha essa altura: assim o recorte mostra
+ * sempre a mesma fatia do retrato (rosto, mão e aparelho), em qualquer tela.
  */
 const sectionGrid =
   "grid grid-cols-[minmax(0,1fr)_44%] gap-x-3 overflow-hidden bg-[#edf4fb] px-6 pt-5 pb-7 " +
-  "md:min-h-[clamp(520px,48vw,740px)] md:gap-x-0 md:bg-[#f4f8fc] md:p-0 " +
+  "md:[--hero-h:clamp(500px,40vw,600px)] md:min-h-(--hero-h) md:gap-x-0 md:bg-[#f4f8fc] md:p-0 " +
   "md:grid-cols-[minmax(1.5rem,1fr)_minmax(0,526px)_minmax(0,526px)_minmax(1.5rem,1fr)] " +
   "md:grid-rows-[minmax(2.5rem,1fr)_auto_auto_auto_minmax(2.5rem,1fr)]"
 
@@ -27,37 +32,12 @@ const ctaClass =
   "shadow-[0_8px_28px_rgba(0,109,196,0.28)] transition hover:bg-vita-blue-dark " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vita-blue md:inline-flex md:w-auto"
 
-/**
- * Marca no <html> que o botão e as avaliações do hero estão na tela. No mobile, o
- * CSS esconde o botão flutuante do WhatsApp enquanto isso (ver `index.css`): em
- * telas baixas ele ficaria por cima dos dois. O `index.html` já liga o atributo
- * antes de o React montar, para o flutuante não piscar no carregamento.
- */
-const HERO_ACTIONS_VISIBLE_ATTR = "data-hero-actions-visible"
-
 type Props = { ctaMode?: "form" | "whatsapp" }
 
 export function Section02Hero({ ctaMode = "form" }: Props) {
+  // Em telas baixas o WhatsApp flutuante ficaria por cima do botão e das avaliações.
   const actionsRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const actions = actionsRef.current
-    if (!actions || !("IntersectionObserver" in window)) {
-      root.removeAttribute(HERO_ACTIONS_VISIBLE_ATTR)
-      return
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      root.toggleAttribute(HERO_ACTIONS_VISIBLE_ATTR, entry.isIntersecting)
-    })
-    observer.observe(actions)
-
-    return () => {
-      observer.disconnect()
-      root.removeAttribute(HERO_ACTIONS_VISIBLE_ATTR)
-    }
-  }, [])
+  useHideWhatsAppFloat(actionsRef)
 
   return (
     <section className={sectionGrid}>
@@ -81,7 +61,7 @@ export function Section02Hero({ ctaMode = "form" }: Props) {
         </p>
       </div>
 
-      <div className="relative col-start-2 row-start-2 aspect-[3/5] w-full max-w-[15rem] self-center justify-self-end overflow-hidden rounded-t-full bg-[#e4e6eb] md:col-span-2 md:col-start-3 md:row-span-5 md:row-start-1 md:aspect-auto md:max-w-[760px] md:self-stretch md:rounded-none">
+      <div className="relative col-start-2 row-start-2 aspect-[3/5] w-full max-w-[15rem] self-center justify-self-end overflow-hidden rounded-t-full bg-[#e4e6eb] md:col-span-2 md:col-start-3 md:row-span-5 md:row-start-1 md:aspect-auto md:w-[min(100%,calc(var(--hero-h)*1.05))] md:max-w-none md:self-stretch md:rounded-none">
         {/*
           A ordem importa: o React aplica os atributos na ordem em que aparecem,
           e com `src`/`srcSet` antes de `sizes` o browser escolhe o arquivo como
@@ -89,7 +69,7 @@ export function Section02Hero({ ctaMode = "form" }: Props) {
           preload do index.html já trouxe.
         */}
         <img
-          sizes="(min-width: 768px) min(50vw, 760px), 43vw"
+          sizes="(min-width: 768px) min(50vw, 630px), 43vw"
           srcSet={`${PHOTO_SMALL} 560w, ${PHOTO_LARGE} 854w`}
           src={PHOTO_LARGE}
           alt="Fonoaudióloga da Vita Audio mostrando um aparelho auditivo"

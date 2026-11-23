@@ -3,14 +3,14 @@ import { Star } from "lucide-react"
 import {
   GOOGLE_PROFILE_URL,
   GOOGLE_REVIEWS_ENDPOINT,
-  GOOGLE_REVIEWS_STATIC_LABEL,
-  GOOGLE_REVIEWS_STATIC_RATING,
+  GOOGLE_REVIEWS_MANUAL,
+  formatGoogleRating,
 } from "../../constants/site"
 
 type Summary = { rating: number; count: number }
 
 type State =
-  /** API desligada (`GOOGLE_REVIEWS_ENDPOINT` nulo): nota e texto fixos da configuração. */
+  /** API desligada (`GOOGLE_REVIEWS_ENDPOINT` nulo): vale o dado manual da configuração. */
   | { status: "static" }
   | { status: "loading" }
   | { status: "ready"; summary: Summary }
@@ -127,22 +127,20 @@ const linkClass =
 export function GoogleReviewsLink() {
   const state = useGoogleReviews()
 
-  // Nota e texto: os da API quando ela responde, os fixos quando está desligada.
+  // Nota e contagem: as da API quando ela responde; o dado manual quando ela
+  // está desligada. Sem nenhum dos dois, sobra só o link para o perfil.
   const summary =
     state.status === "ready"
       ? {
           rating: state.summary.rating,
-          label: `${state.summary.count.toLocaleString("pt-BR")} avaliações no Google`,
+          countLabel: `${state.summary.count.toLocaleString("pt-BR")} avaliações`,
         }
       : state.status === "static"
-        ? { rating: GOOGLE_REVIEWS_STATIC_RATING, label: GOOGLE_REVIEWS_STATIC_LABEL }
+        ? GOOGLE_REVIEWS_MANUAL
         : null
 
   if (summary) {
-    const rating = summary.rating.toLocaleString("pt-BR", {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
-    })
+    const rating = formatGoogleRating(summary.rating)
 
     return (
       <a
@@ -150,21 +148,24 @@ export function GoogleReviewsLink() {
         target="_blank"
         rel="noopener noreferrer"
         className={linkClass}
-        aria-label={`Nota ${rating} de 5. ${summary.label}. Ver o perfil da Vita Audio no Google (abre em nova aba)`}
+        aria-label={`Nota ${rating} de 5 no Google. ${summary.countLabel}. Ver o perfil da Vita Audio no Google (abre em nova aba)`}
       >
         {/*
-          O "·" mora na margem esquerda do texto. Quando a linha não cabe e o texto
-          desce, essa margem cai fora da área visível e o ponto some junto, em vez
-          de sobrar pendurado no começo da linha de baixo.
+          Estrelas e nota ficam sempre juntas; em tela estreita, quem desce para a
+          linha de baixo é a contagem. O "·" mora na margem esquerda dela: quando
+          ela desce, essa margem cai fora da área visível e o ponto some junto, em
+          vez de sobrar pendurado no começo da linha.
         */}
         <span className="overflow-hidden">
           <span className="-ml-4 flex flex-wrap items-center gap-y-0.5">
-            <span className="ml-4 inline-flex items-center gap-1.5">
+            <span className="ml-4 inline-flex items-center gap-1.5 whitespace-nowrap">
               <Stars rating={summary.rating} />
-              <span className="font-bold text-[#0c2f5a]">{rating}</span>
+              <span>
+                <span className="font-bold text-[#0c2f5a]">{rating}</span> no Google
+              </span>
             </span>
             <span className="relative ml-4 before:absolute before:-left-[11px] before:content-['·'] group-hover:underline">
-              {summary.label}
+              {summary.countLabel}
             </span>
           </span>
         </span>
@@ -172,7 +173,7 @@ export function GoogleReviewsLink() {
     )
   }
 
-  // API ligada, mas ainda carregando ou com falha: só o link para o perfil.
+  // Sem dado confirmado (API carregando ou com falha, ou dado manual desligado).
   return (
     <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
       <GoogleMark />

@@ -53,9 +53,9 @@
       usa outra foto, então o preload é escolhido pelo caminho. Os valores de
       srcset/sizes têm de ser os mesmos do <img> em Section02Hero.tsx.
 
-      Nessa rota o atributo data-hero-actions-visible já sai ligado, para o
-      botão flutuante do WhatsApp não piscar no mobile antes de o React montar
-      (quem mantém o atributo depois é o Section02Hero).
+      Nessa rota o atributo data-page-cta-visible já sai ligado, para o botão
+      flutuante do WhatsApp não piscar no mobile antes de o React montar (quem
+      mantém o atributo depois é o hook useHideWhatsAppFloat).
     -->
     <script>
       ;(function () {
@@ -64,10 +64,10 @@
         link.as = "image"
         link.fetchPriority = "high"
         if (location.pathname.replace(/\/+$/, "") === "/aparelho-auditivo") {
-          document.documentElement.setAttribute("data-hero-actions-visible", "")
+          document.documentElement.setAttribute("data-page-cta-visible", "")
           link.imageSrcset =
             "%BASE_URL%images/hero-fono-aparelho-560.webp 560w, %BASE_URL%images/hero-fono-aparelho-854.webp 854w"
-          link.imageSizes = "(min-width: 768px) min(50vw, 760px), 43vw"
+          link.imageSizes = "(min-width: 768px) min(50vw, 630px), 43vw"
         } else {
           link.href = window.matchMedia("(max-width: 767px)").matches
             ? "%BASE_URL%images/hero-section-audi-mobile-v1.webp"

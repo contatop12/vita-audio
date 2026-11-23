@@ -55,12 +55,14 @@
 }
 
 /*
- * No mobile, o botão flutuante do WhatsApp sai de cena enquanto o botão e as
- * avaliações do hero de /aparelho-auditivo estão na tela: em telas baixas ele
- * ficaria por cima dos dois. O atributo é mantido por Section02Hero.
+ * O botão flutuante do WhatsApp sai de cena enquanto algum botão de agendamento
+ * da página está na tela: ele ficaria por cima do botão ou do link ao lado. Vale
+ * até 1211px, largura a partir da qual o flutuante cabe inteiro fora da coluna
+ * de conteúdo (1100px + 56px de cada lado). O atributo é mantido pelo hook
+ * `useHideWhatsAppFloat`.
  */
-@media (max-width: 767px) {
-  html[data-hero-actions-visible] .vita-wa-float {
+@media (max-width: 1211px) {
+  html[data-page-cta-visible] .vita-wa-float {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;

@@ -1,8 +1,8 @@
 import { Clock, MapPin, Navigation, Phone } from "lucide-react"
 import {
-  ADDRESS_LINE,
   ADDRESS_LINES,
   BUSINESS_HOURS,
+  MAPS_DIRECTIONS_URL,
   PHONE_DISPLAY,
   PHONE_HREF,
 } from "../../constants/site"
@@ -13,9 +13,7 @@ import { btnOutline, container } from "../../vita-tw"
  * em vez de um segundo embed: dois iframes do Maps na mesma página custariam
  * caro no carregamento sem acrescentar informação.
  */
-const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  ADDRESS_LINE,
-)}`
+const DIRECTIONS_URL = MAPS_DIRECTIONS_URL
 
 type OndeEstamosProps = {
   title?: string

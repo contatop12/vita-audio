@@ -73,12 +73,14 @@ export const GOOGLE_BUSINESS_REVIEWS_URL =
  *
  * `GOOGLE_REVIEWS_ENDPOINT`: endpoint próprio (backend ou função serverless)
  * que consulta o Places API (New) e devolve `{ rating, userRatingCount }`.
- * Enquanto `null`, a linha mostra `GOOGLE_REVIEWS_STATIC_LABEL`, sem nota fixa —
- * atualize a contagem à mão quando o número de avaliações mudar.
+ * Enquanto `null`, a linha mostra a nota e o texto fixos abaixo
+ * (`GOOGLE_REVIEWS_STATIC_RATING` e `GOOGLE_REVIEWS_STATIC_LABEL`) — atualize os
+ * dois à mão quando a nota ou o número de avaliações mudar no perfil.
  */
 export const GOOGLE_PROFILE_URL = "https://share.google/jQAIkrwuAwIB4qIJB"
 export const GOOGLE_REVIEWS_ENDPOINT: string | null = null
-export const GOOGLE_REVIEWS_STATIC_LABEL = "Mais de 245 avaliações no Google"
+export const GOOGLE_REVIEWS_STATIC_RATING = 5
+export const GOOGLE_REVIEWS_STATIC_LABEL = "+245 avaliações no Google"
 
 /** Resumo exibido no bloco — ajuste conforme o Google Meu Negócio. */
 export const GOOGLE_REVIEWS_RATING = "5.0"

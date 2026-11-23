@@ -4,12 +4,13 @@ import {
   GOOGLE_PROFILE_URL,
   GOOGLE_REVIEWS_ENDPOINT,
   GOOGLE_REVIEWS_STATIC_LABEL,
+  GOOGLE_REVIEWS_STATIC_RATING,
 } from "../../constants/site"
 
 type Summary = { rating: number; count: number }
 
 type State =
-  /** API desligada (`GOOGLE_REVIEWS_ENDPOINT` nulo): texto fixo da configuração. */
+  /** API desligada (`GOOGLE_REVIEWS_ENDPOINT` nulo): nota e texto fixos da configuração. */
   | { status: "static" }
   | { status: "loading" }
   | { status: "ready"; summary: Summary }
@@ -75,7 +76,7 @@ function useGoogleReviews(): State {
 /** Estrelas preenchidas na proporção da nota (4,6 pinta 92% da fileira). */
 function Stars({ rating }: { rating: number }) {
   const row = Array.from({ length: 5 }, (_, i) => (
-    <Star key={i} className="size-[18px] shrink-0 fill-current" strokeWidth={0} />
+    <Star key={i} className="size-4 shrink-0 fill-current lg:size-[18px]" strokeWidth={0} />
   ))
 
   return (
@@ -115,8 +116,8 @@ function GoogleMark() {
 }
 
 const linkClass =
-  "group inline-flex min-h-7 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-sm text-sm leading-snug text-[#3f5270] " +
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vita-blue md:text-[15px]"
+  "group inline-flex min-h-7 items-center gap-x-2 rounded-sm text-[length:clamp(0.8125rem,3.7vw,0.875rem)] leading-snug text-[#3f5270] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vita-blue lg:text-[15px]"
 
 /**
  * Linha de avaliações do Google, clicável, que abre o perfil oficial da clínica.
@@ -126,12 +127,22 @@ const linkClass =
 export function GoogleReviewsLink() {
   const state = useGoogleReviews()
 
-  if (state.status === "ready") {
-    const rating = state.summary.rating.toLocaleString("pt-BR", {
+  // Nota e texto: os da API quando ela responde, os fixos quando está desligada.
+  const summary =
+    state.status === "ready"
+      ? {
+          rating: state.summary.rating,
+          label: `${state.summary.count.toLocaleString("pt-BR")} avaliações no Google`,
+        }
+      : state.status === "static"
+        ? { rating: GOOGLE_REVIEWS_STATIC_RATING, label: GOOGLE_REVIEWS_STATIC_LABEL }
+        : null
+
+  if (summary) {
+    const rating = summary.rating.toLocaleString("pt-BR", {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     })
-    const count = state.summary.count.toLocaleString("pt-BR")
 
     return (
       <a
@@ -139,20 +150,34 @@ export function GoogleReviewsLink() {
         target="_blank"
         rel="noopener noreferrer"
         className={linkClass}
-        aria-label={`Nota ${rating} de 5 no Google, com ${count} avaliações. Ver o perfil da Vita Audio no Google (abre em nova aba)`}
+        aria-label={`Nota ${rating} de 5. ${summary.label}. Ver o perfil da Vita Audio no Google (abre em nova aba)`}
       >
-        <Stars rating={state.summary.rating} />
-        <span className="font-bold text-[#0c2f5a]">{rating}</span>
-        <span className="group-hover:underline">· {count} avaliações no Google</span>
+        {/*
+          O "·" mora na margem esquerda do texto. Quando a linha não cabe e o texto
+          desce, essa margem cai fora da área visível e o ponto some junto, em vez
+          de sobrar pendurado no começo da linha de baixo.
+        */}
+        <span className="overflow-hidden">
+          <span className="-ml-4 flex flex-wrap items-center gap-y-0.5">
+            <span className="ml-4 inline-flex items-center gap-1.5">
+              <Stars rating={summary.rating} />
+              <span className="font-bold text-[#0c2f5a]">{rating}</span>
+            </span>
+            <span className="relative ml-4 before:absolute before:-left-[11px] before:content-['·'] group-hover:underline">
+              {summary.label}
+            </span>
+          </span>
+        </span>
       </a>
     )
   }
 
+  // API ligada, mas ainda carregando ou com falha: só o link para o perfil.
   return (
     <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
       <GoogleMark />
       <span className="underline decoration-[#3f5270]/35 underline-offset-4 transition group-hover:decoration-current">
-        {state.status === "static" ? GOOGLE_REVIEWS_STATIC_LABEL : "Ver avaliações no Google"}
+        Ver avaliações no Google
       </span>
       <span className="sr-only"> (abre em nova aba)</span>
     </a>

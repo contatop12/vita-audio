@@ -77,10 +77,7 @@ export function Section02Hero({ ctaMode = "form" }: Props) {
           <span className="md:block">em Indaiatuba</span>
         </h1>
         <p className="mt-3 text-[length:clamp(0.875rem,3.9vw,1.0625rem)] leading-normal text-[#3f5270] md:mt-5 md:max-w-[29rem] md:text-lg md:leading-relaxed lg:text-xl">
-          Avaliação, teste e adaptação{" "}
-          <span className="hidden md:inline">do aparelho auditivo </span>
-          na mesma clínica
-          <span className="hidden md:inline">, com acompanhamento de fonoaudiólogos</span>.
+          Avaliação, teste e adaptação na mesma clínica.
         </p>
       </div>
 
@@ -106,7 +103,7 @@ export function Section02Hero({ ctaMode = "form" }: Props) {
 
       <div
         ref={actionsRef}
-        className="col-span-2 col-start-1 row-start-3 mt-5 md:col-span-1 md:col-start-2 md:row-start-4 md:mt-8 md:pr-10"
+        className="col-span-2 col-start-1 row-start-3 mt-5 md:col-span-1 md:col-start-2 md:row-start-4 md:mt-8 md:pr-6 lg:pr-10"
       >
         {ctaMode === "whatsapp" ? (
           <a href={WHATSAPP_AVALIACAO_URL} target="_blank" rel="noreferrer" className={ctaClass}>
@@ -120,7 +117,7 @@ export function Section02Hero({ ctaMode = "form" }: Props) {
         <div className="mt-3.5 md:mt-4">
           <GoogleReviewsLink />
         </div>
-        <p className="mt-1 text-[length:clamp(0.8125rem,3.7vw,0.875rem)] text-[#3f5270] md:hidden">
+        <p className="mt-1 text-[length:clamp(0.8125rem,3.7vw,0.875rem)] text-[#3f5270] md:mt-1.5 lg:text-[15px]">
           Acompanhamento de fonoaudiólogos.
         </p>
       </div>

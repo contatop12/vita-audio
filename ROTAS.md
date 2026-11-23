@@ -206,13 +206,15 @@ As demais seguem com `shared/HeroPage` e a faixa clássica.
 | O que | Onde mexer |
 |-------|-----------|
 | Textos e prazo da faixa promocional | `src/constants/promo.ts` — `validUntil: null` mantém o prazo rolante ("até amanhã"); com uma data `AAAA-MM-DD` a faixa some sozinha depois desse dia (fuso de São Paulo) |
-| Linha de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_STATIC_LABEL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` |
+| Linha de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_STATIC_RATING`, `GOOGLE_REVIEWS_STATIC_LABEL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` |
 | Foto e logo | `public/images/hero-fono-aparelho-{560,854}.webp` e `vita-audio-logo-azul.svg`. Trocou o nome ou o `sizes` da foto? Atualize também o preload no `index.html` |
 
-A linha de avaliações mostra o texto fixo enquanto `GOOGLE_REVIEWS_ENDPOINT` for
-`null`. Com um endpoint que devolva `{ "rating": 4.9, "userRatingCount": 246 }`,
-ela passa a mostrar estrelas, nota e contagem; se a consulta falhar, cai para
-"Ver avaliações no Google".
+Enquanto `GOOGLE_REVIEWS_ENDPOINT` for `null`, a linha de avaliações mostra as
+estrelas e a nota de `GOOGLE_REVIEWS_STATIC_RATING` seguidas do texto de
+`GOOGLE_REVIEWS_STATIC_LABEL` — os dois são fixos, então atualize à mão quando a
+nota ou a contagem mudar no perfil do Google. Com um endpoint que devolva
+`{ "rating": 4.9, "userRatingCount": 246 }`, ela passa a mostrar a nota e a
+contagem reais; se a consulta falhar, cai para "Ver avaliações no Google".
 
 No mobile, o botão flutuante do WhatsApp fica oculto enquanto o botão e as
 avaliações do hero estão na tela (regra em `src/index.css`), para não cobri-los

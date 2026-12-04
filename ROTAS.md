@@ -93,7 +93,10 @@ por rota no `App.tsx`.
 
 O comportamento delas passou para a rota base, então **redirecionam** (via
 `retiredWhatsappTarget` em `paths.ts` + `window.location.replace`). Ficam de pé só
-para não quebrar anúncio, link ou QR que ainda aponte para lá.
+para não quebrar anúncio, link ou QR que ainda aponte para lá. O redirect leva
+junto a query e o hash (`utm_*`, `gclid`, `gbraid`…): sem isso o lead chega ao CRM
+sem UTM (aconteceu de 26/08 a 04/12/2026 com o anúncio do grupo Indaiatuba, que
+aponta para `/aparelho-auditivo/whatsapp`).
 
 | Rota | Redireciona para |
 |------|------------------|

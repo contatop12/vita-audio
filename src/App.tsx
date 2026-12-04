@@ -129,7 +129,10 @@ function RedirectTo({ to }: { to: string }) {
 export default function App() {
   const retiredWhatsapp = retiredWhatsappTarget(pathname)
   if (retiredWhatsapp) {
-    return <RedirectTo to={retiredWhatsapp} />
+    // Leva junto a query (utm_*, gclid, gbraid…) e o hash: sem isso o anúncio
+    // que ainda aponta para a rota /whatsapp chega ao CRM sem UTM.
+    const { search, hash } = window.location
+    return <RedirectTo to={retiredWhatsapp + search + hash} />
   }
 
   if (isObrigadoPath(pathname)) {

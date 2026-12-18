@@ -39,7 +39,7 @@ export const PAGE_SEO: Record<RouteKey, PageSeo> = {
   preco: {
     title: "Aparelho Auditivo: Preços e Valores | Vita Audio Indaiatuba",
     description:
-      "Aparelho auditivo a partir de R$ 89 por mês, em até 21x, com teste antes de comprar. Conheça modelos, valores e condições na Vita Audio em Indaiatuba.",
+      "Aparelho auditivo a partir de R$ 3.500, em até 21x (cerca de R$ 166/mês), com teste antes de comprar. Conheça modelos e valores na Vita Audio em Indaiatuba.",
   },
   discreto: {
     title: "Aparelho Auditivo Discreto e Pequeno | Vita Audio Indaiatuba",

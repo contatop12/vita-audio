@@ -13,7 +13,7 @@ const itens = [
   "Soluções para todas as idades — da infância à melhor idade",
   "Até 5 anos de garantia",
   "Avaliação auditiva gratuita para escolha do aparelho adequado",
-  "Condições de pagamento facilitadas — a partir de R$89,90/mês",
+  "Condições de pagamento facilitadas — a partir de R$ 3.500, em até 21x (cerca de R$ 166 por mês)",
   "Clínicas modernas e acolhedoras em Indaiatuba",
 ]
 

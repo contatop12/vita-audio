@@ -98,9 +98,9 @@ const TIPOS = [
 const CONDICOES = [
   {
     Icon: Wallet,
-    title: "A partir de R$ 89 por mês",
+    title: "A partir de R$ 3.500",
     description:
-      "Existem opções de aparelho auditivo com mensalidade a partir de R$ 89. O valor final depende do modelo, do nível de tecnologia e da indicação para o seu caso.",
+      "Existem opções de aparelho auditivo a partir de R$ 3.500, o que dá cerca de R$ 166 por mês em 21 vezes. O valor final depende do modelo, do nível de tecnologia e da indicação para o seu caso.",
   },
   {
     Icon: CreditCard,
@@ -153,7 +153,7 @@ const FAQ_ITEMS = [
   {
     question: "Quanto custa um aparelho auditivo?",
     answer:
-      "Na Vita Audio existem opções a partir de R$ 89 por mês, com parcelamento em até 21 vezes. O valor final varia conforme o modelo, o nível de tecnologia, os recursos disponíveis e a necessidade auditiva de cada paciente — por isso o caminho mais rápido é conversar com nossa equipe e consultar as condições completas para o seu caso.",
+      "Na Vita Audio existem opções a partir de R$ 3.500, com parcelamento em até 21 vezes (cerca de R$ 166 por mês). O valor final varia conforme o modelo, o nível de tecnologia, os recursos disponíveis e a necessidade auditiva de cada paciente — por isso o caminho mais rápido é conversar com nossa equipe e consultar as condições completas para o seu caso.",
   },
   {
     question: "Em quantas vezes posso parcelar o aparelho auditivo?",
@@ -233,7 +233,7 @@ function PrecoContent({ ctaMode }: PrecoContentProps) {
     <>
       <HeroPage
         title="Quanto Custa um Aparelho Auditivo? Conheça Modelos e Valores"
-        subtitle="Na Vita Audio, em Indaiatuba, existem opções a partir de R$ 89 por mês, com parcelamento em até 21x — e você pode testar o aparelho antes de comprar. Nossas fonoaudiólogas especializadas ajudam você a encontrar a opção mais adequada para sua audição, sua rotina e seu orçamento."
+        subtitle="Na Vita Audio, em Indaiatuba, existem opções a partir de R$ 3.500, em até 21x de cerca de R$ 166 por mês — e você pode testar o aparelho antes de comprar. Nossas fonoaudiólogas especializadas ajudam você a encontrar a opção mais adequada para sua audição, sua rotina e seu orçamento."
         primaryLabel={wa ? "Consultar Modelos e Valores no WhatsApp" : "Consultar Modelos e Valores"}
         ctaMode={ctaMode}
       />
@@ -252,7 +252,7 @@ function PrecoContent({ ctaMode }: PrecoContentProps) {
       />
       <PrimaryPromoBlock
         title="Quer saber quais aparelhos e valores estão disponíveis?"
-        description="Há opções a partir de R$ 89 por mês, em até 21x, e você pode testar o aparelho antes de comprar. Converse com a equipe da Vita Audio para conhecer os modelos disponíveis de acordo com suas necessidades e receber os valores completos para o seu caso."
+        description="Há opções a partir de R$ 3.500, em até 21x de cerca de R$ 166 por mês, e você pode testar o aparelho antes de comprar. Converse com a equipe da Vita Audio para conhecer os modelos disponíveis de acordo com suas necessidades e receber os valores completos para o seu caso."
         buttonLabel={wa ? "Consultar Modelos e Valores no WhatsApp" : "Quero Conhecer as Opções para Mim"}
         ctaMode={ctaMode}
       />
@@ -311,7 +311,7 @@ function PrecoContent({ ctaMode }: PrecoContentProps) {
       <OutrosServicos />
       <FinalCta
         title="Quer saber qual aparelho auditivo faz sentido para você e quanto ele custa?"
-        subtitle="Opções a partir de R$ 89 por mês, parcelamento em até 21x e a possibilidade de testar antes de comprar. Converse com a equipe da Vita Audio, tire suas dúvidas sobre modelos, tecnologias e valores e receba orientação especializada. Atendimento em Indaiatuba/SP."
+        subtitle="Opções a partir de R$ 3.500, em até 21x de cerca de R$ 166 por mês, e a possibilidade de testar antes de comprar. Converse com a equipe da Vita Audio, tire suas dúvidas sobre modelos, tecnologias e valores e receba orientação especializada. Atendimento em Indaiatuba/SP."
         primaryLabel={wa ? "Consultar Modelos e Valores no WhatsApp" : "Consultar Modelos e Valores"}
         ctaMode={ctaMode}
       />

@@ -153,7 +153,7 @@ const FAQ_ITEMS = [
   {
     question: "Quanto custa um aparelho auditivo?",
     answer:
-      "Há opções a partir de R$ 89 por mês, com parcelamento em até 21 vezes, e você pode testar o aparelho antes de comprar. O valor final depende do modelo e do nível de tecnologia indicado para o seu caso.",
+      "Há opções a partir de R$ 3.500, com parcelamento em até 21 vezes (cerca de R$ 166 por mês), e você pode testar o aparelho antes de comprar. O valor final depende do modelo e do nível de tecnologia indicado para o seu caso.",
   },
   {
     question: "Vocês fazem manutenção de aparelho comprado em outro lugar?",
@@ -260,8 +260,8 @@ function CentroAuditivoContent({ ctaMode }: CentroAuditivoContentProps) {
         steps={ATENDIMENTO_STEPS}
       />
       <PrimaryPromoBlock
-        title="Aparelho auditivo a partir de R$ 89 por mês"
-        description="Parcelamento em até 21x e a possibilidade de testar o aparelho antes de comprar. Converse com nossa equipe, faça sua avaliação auditiva e conheça as opções adequadas para o seu caso."
+        title="Aparelho auditivo a partir de R$ 3.500"
+        description="Parcelamento em até 21x, cerca de R$ 166 por mês, e a possibilidade de testar o aparelho antes de comprar. Converse com nossa equipe, faça sua avaliação auditiva e conheça as opções adequadas para o seu caso."
         buttonLabel={wa ? "Agendar Atendimento pelo WhatsApp" : "Agendar Atendimento"}
         ctaMode={ctaMode}
       />

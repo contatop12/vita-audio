@@ -28,7 +28,8 @@ const UTM_FIELDS = [
 ] as const
 
 function getUtmParams(): Record<(typeof UTM_FIELDS)[number], string> {
-  const search = new URLSearchParams(window.location.search)
+  // No build (pré-renderização) não há URL do visitante.
+  const search = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search)
   return {
     utm_source: search.get("utm_source") ?? "",
     utm_medium: search.get("utm_medium") ?? "",

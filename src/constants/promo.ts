@@ -61,3 +61,16 @@ export function promoDeadline(now = new Date()): string | null {
 
   return expired ? null : `${pad(day)}/${pad(month)}`
 }
+
+/** Ocupa o lugar da data no HTML gerado no build, que não sabe em que dia será aberto. */
+export const PROMO_DATE_PLACEHOLDER = "--/--"
+
+/**
+ * Preenche a data no HTML pré-renderizado antes da primeira pintura, sem esperar
+ * o React. Usa as mesmas regras de `promoDeadline`: amanhã em São Paulo no prazo
+ * rolante; no prazo fixo, a data configurada, e a faixa some depois dela.
+ * É inserido logo depois da faixa (ver `Section01TopBar`).
+ */
+export function promoDateScript(validUntil: string | null): string {
+  return `(function(u){var b=document.currentScript.previousElementSibling,f=function(t){return new Intl.DateTimeFormat("en-CA",{timeZone:"${TIME_ZONE}",year:"numeric",month:"2-digit",day:"2-digit"}).format(t).split("-")},h=f(new Date()),d=u?u.split("-"):new Date(Date.UTC(+h[0],h[1]-1,+h[2]+1)).toISOString().slice(0,10).split("-");if(u&&h.join("-")>u){b.hidden=true;return}b.querySelectorAll("[data-promo-date]").forEach(function(e){e.textContent=d[2]+"/"+d[1]})})(${JSON.stringify(validUntil)})`
+}

@@ -20,7 +20,7 @@ import { WHATSAPP_LANDING_URL } from "./constants/site"
  * O conteúdo de cada rota vira um chunk próprio: quem cai numa landing page
  * baixa apenas o texto dela, e não o das outras rotas.
  *
- * O `import()` é disparado no escopo do módulo (ver `routeLoader` abaixo), então
+ * O `import()` é disparado antes do primeiro render (ver `createApp` abaixo), então
  * o chunk da rota desce em paralelo com o bootstrap do React em vez de esperar
  * o primeiro render — que é o custo habitual de `React.lazy`.
  */
@@ -104,16 +104,6 @@ const ROUTE_PAGES: Record<string, RouteEntry> = {
   },
 }
 
-const pathname = normalizePathname(window.location.pathname)
-const route = ROUTE_PAGES[pathname] ?? ROUTE_PAGES[ROUTES.aparelhoAuditivo]
-
-/**
- * Dispara o download do chunk agora, ainda durante a avaliação do módulo.
- * `lazy` reaproveita a mesma promise no primeiro render.
- */
-const routeLoader = route.load()
-const RoutePage: LazyExoticComponent<ComponentType> = lazy(() => routeLoader)
-
 /** Reserva altura da primeira dobra para o chunk não causar layout shift. */
 function RouteFallback() {
   return <div className="min-h-[620px] bg-[#eff4f9]" aria-hidden />
@@ -126,7 +116,30 @@ function RedirectTo({ to }: { to: string }) {
   return null
 }
 
-export default function App() {
+/**
+ * Monta o app de um caminho. Roda no browser (`main.tsx`) e no build, que gera o
+ * HTML de cada rota (`entry-server.tsx`): nada aqui pode ler `window` durante o
+ * render de uma rota pré-renderizada.
+ */
+export function createApp(rawPathname: string): ComponentType {
+  const pathname = normalizePathname(rawPathname)
+  const route = ROUTE_PAGES[pathname] ?? ROUTE_PAGES[ROUTES.aparelhoAuditivo]
+
+  // Dispara o download do chunk agora, antes do primeiro render. `lazy`
+  // reaproveita a mesma promise.
+  const routeLoader = route.load()
+  const RoutePage: LazyExoticComponent<ComponentType> = lazy(() => routeLoader)
+
+  return () => <App pathname={pathname} route={route} RoutePage={RoutePage} />
+}
+
+type AppProps = {
+  pathname: string
+  route: RouteEntry
+  RoutePage: LazyExoticComponent<ComponentType>
+}
+
+function App({ pathname, route, RoutePage }: AppProps) {
   const retiredWhatsapp = retiredWhatsappTarget(pathname)
   if (retiredWhatsapp) {
     // Leva junto a query (utm_*, gclid, gbraid…) e o hash: sem isso o anúncio

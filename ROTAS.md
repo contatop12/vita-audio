@@ -2,7 +2,7 @@
 
 Site: `https://audicao.vitaaudio.com.br`
 
-Roteamento: SPA client-side via switch-case em `src/App.tsx`.  
+Roteamento: `ROUTE_PAGES` em `src/App.tsx`. O build gera um HTML pronto por rota e o React só hidrata (ver "HTML por rota").  
 Definições em `src/constants/paths.ts` (`ROUTES`, `WHATSAPP_ROUTES`).
 
 ---
@@ -53,7 +53,25 @@ em `shared/LegalDocument`. Razão social e CNPJ entram em `COMPANY_LEGAL_NAME` e
 |------|-----------|-----------|
 | `/{rota}/obrigado` | `ObrigadoPage` | Confirmação após envio de formulário. Nenhuma rota tem formulário desde `af63a57`; fica de pé só para link antigo |
 
-> Qualquer caminho não reconhecido redireciona para `/aparelho-auditivo`.
+> Qualquer caminho não reconhecido mostra o conteúdo de `/aparelho-auditivo`, sem mudar a URL.
+
+`/audiometria/zumbido-no-ouvido` (com ou sem barra) redireciona na borda, com 301, para
+`/zumbido-no-ouvido` (`public/_redirects`). A query segue junto e o GTM só carrega no destino.
+
+---
+
+## HTML por rota
+
+`npm run build` termina em `scripts/prerender.mjs`, que grava `dist/<rota>.html` com a página
+montada, o título e a descrição de cada rota. As rotas saem de `ROUTES` e `LEGAL_ROUTES`: rota
+nova entra sozinha. Os demais caminhos (`/obrigado`, `/whatsapp`, desconhecidos) recebem o
+`index.html` vazio e montam no browser.
+
+- Use `npm run build`. Só `vite build` publica o site sem o HTML pronto: funciona, mas volta a ser lento.
+- O componente não pode ler `window`, `localStorage` ou a data de hoje durante o render, só em
+  `useEffect`. O HTML é do dia do build e tem de ser igual ao primeiro render no browser.
+- A data da faixa promocional é a exceção: sai do build como `--/--` e é preenchida na visita,
+  antes da primeira pintura (`promoDateScript` em `src/constants/promo.ts`).
 
 ---
 
@@ -140,7 +158,8 @@ qualquer rota sem configuração: protocolo no link, coletor do CRM, GA4
 
 ```
 src/
-├── App.tsx                         ← Switch-case de roteamento
+├── App.tsx                         ← Rotas e montagem da página
+├── entry-server.tsx                ← Gera o HTML de cada rota no build
 ├── constants/
 │   ├── paths.ts                    ← ROUTES, WHATSAPP_ROUTES
 │   └── seo.ts                      ← Meta titles e descriptions
@@ -227,7 +246,7 @@ Os links de audiometria, perda auditiva, zumbido e manutenção ficam no rodapé
 | Textos e prazo da faixa promocional | `src/constants/promo.ts` — `validUntil: null` mantém o prazo rolante ("até amanhã"); com uma data `AAAA-MM-DD` a faixa some sozinha depois desse dia (fuso de São Paulo) |
 | Nota e contagem de avaliações do Google | `GOOGLE_PROFILE_URL`, `GOOGLE_REVIEWS_MANUAL` e `GOOGLE_REVIEWS_ENDPOINT` em `src/constants/site.ts` — valem para a linha do hero e para o bloco "Avaliações no Google" das outras páginas |
 | Foto e logo do hero | `public/images/hero-fono-aparelho-{560,854}.webp` e `vita-audio-logo-azul.svg`. Trocou o nome ou o `sizes` da foto? Atualize também o preload no `index.html` |
-| Fotos de pacientes e relatos | `registros` em `aparelho/PacientesReais.tsx`; fotos em `public/images/paciente-vita-audio-{1,2}-{480,800}.webp` |
+| Fotos de pacientes e relatos | `registros` em `aparelho/PacientesReais.tsx`; fotos em `public/images/paciente-vita-audio-{1,2}-topo-{480,800}.webp`, já recortadas em 4:3 |
 | Retrato e texto da Tayla | `aparelho/ConhecaTayla.tsx`; retrato em `public/images/tayla-wana-fonoaudiologa-{480,854}.webp` |
 | Logos das marcas | `marcas` em `aparelho/AparelhosMarcas.tsx`; arquivos em `public/images/marcas/` |
 | Botões de WhatsApp dos blocos | `aparelho/WhatsAppCta.tsx` (mensagem padrão, `WHATSAPP_LANDING_URL`) |

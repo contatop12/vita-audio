@@ -67,8 +67,8 @@ function OfferBar({ ctaMode }: { ctaMode: CtaMode }) {
 
   const prefix = (
     <>
-        Até <PromoDate>{deadline}</PromoDate>
-        {" · "}
+      Até <PromoDate>{deadline}</PromoDate>
+      {" · "}
     </>
   )
 

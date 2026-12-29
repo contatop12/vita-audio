@@ -7,17 +7,20 @@ import { publicUrl } from "../../utils/publicUrl"
  * Fotos reais da recepção da clínica e trechos de avaliações publicadas no
  * Google. Foto e relato são de pessoas diferentes: cada relato leva o nome de
  * quem escreveu, e a foto é descrita só pelo que mostra.
+ *
+ * Os arquivos `-topo-` já vêm em 4:3, só com a parte que o card exibe: a foto
+ * inteira é 3:4 e quase metade dela seria baixada sem aparecer.
  */
 const registros = [
   {
-    photo: "images/paciente-vita-audio-1",
+    photo: "images/paciente-vita-audio-1-topo",
     alt: "Paciente de boné ao lado da fonoaudióloga Tayla Wana na recepção da Vita Audio, em frente ao letreiro da clínica",
     quote:
       "O atendimento foi de excelência, desde a recepção (Natasha), até a Dra. Tayla, profissional extremamente competente, dedicada e atenciosa, que não mede esforços para a plena satisfação de seus clientes!",
     author: "Renate Hoffmann",
   },
   {
-    photo: "images/paciente-vita-audio-2",
+    photo: "images/paciente-vita-audio-2-topo",
     alt: "Paciente fazendo sinal de positivo ao lado da fonoaudióloga na recepção da Vita Audio, em frente ao letreiro da clínica",
     quote:
       "Fomos muito bem recebidos, com atenção, cuidado e profissionalismo em todos os momentos. A dedicação, a paciência e a forma clara como conduziram o atendimento fizeram toda a diferença.",
@@ -48,7 +51,7 @@ export function PacientesReais() {
                 src={publicUrl(`${registro.photo}-800.webp`)}
                 alt={registro.alt}
                 width={800}
-                height={1067}
+                height={600}
                 loading="lazy"
                 decoding="async"
                 className="aspect-4/3 w-full object-cover object-top md:aspect-16/10"

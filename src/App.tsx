@@ -152,8 +152,10 @@ export default function App() {
       )}
       <Suspense fallback={<RouteFallback />}>
         <RoutePage />
+        {/* Dentro do Suspense: fora dele o rodapé apareceria antes da página, logo
+            abaixo do fallback, e seria empurrado quando ela montasse (CLS). */}
+        <Section12Footer whatsappHref={WHATSAPP_LANDING_URL} />
       </Suspense>
-      <Section12Footer whatsappHref={WHATSAPP_LANDING_URL} />
       <Section13WhatsAppFloat ctaMode="whatsapp" />
       <CookieBanner />
     </>

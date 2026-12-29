@@ -22,7 +22,7 @@ const heroGradient = `linear-gradient(
   rgba(239, 244, 249, 0.03) 100%
 )`
 
-const heroBackgroundMobile = `${heroGradient}, url("${publicUrl("images/hero-section-audi-mobile-v1.webp")}")`
+const heroBackgroundMobile = `${heroGradient}, url("${publicUrl("images/hero-section-audi-mobile-720.webp")}")`
 const heroBackgroundDesktop = `${heroGradient}, url("${publicUrl("images/hero-section-audi-v1.webp")}")`
 
 export function HeroPage({
